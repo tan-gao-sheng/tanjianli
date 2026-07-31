@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>谭高胜 — 个人简历作品集</title>
+
+    <!-- ==================== Tailwind CSS CDN ==================== -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Tailwind 自定义配置
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // 自定义深空蓝色系
+                        'space': {
+                            'darkest': '#080c1f',
+                            'dark': '#0a0e27',
+                            'mid': '#0d1b3e',
+                            'light': '#0f1f4e',
+                        },
+                        // 强调色
+                        'accent': {
+                            'blue': '#64b5f6',
+                            'cyan': '#26c6da',
+                        }
+                    },
+                    fontFamily: {
+                        // 中文用系统字体，英文/代码用等宽
+                        'sans': ['"PingFang SC"', '"Microsoft YaHei"', '"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+                        'mono': ['"SF Mono"', '"Cascadia Code"', '"Fira Code"', 'Consolas', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- ==================== 自定义样式 ==================== -->
+    <style>
+        /* ===== 全局 ===== */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            /* 深空深蓝渐变背景 */
+            background: linear-gradient(135deg, #080c1f 0%, #0a0e27 25%, #0d1b3e 50%, #0f1f4e 75%, #080c1f 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        /* ===== 粒子容器：置于最底层 ===== */
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            /* 粒子层不阻挡鼠标事件传递到下层，但 particles.js 需要捕获鼠标 */
+        }
+
+        /* particles.js 的 canvas 需要响应鼠标交互，但容器本身不阻挡点击 */
+        #particles-js canvas {
+            pointer-events: auto;
+        }
+
+        /* ===== 磨砂玻璃卡片 ===== */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.55);
+            /* slate-900 约 55% 不透明度 */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+        }
+
+        /* 更通透的磨砂卡片（用于 Hero） */
+        .glass-card-light {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 20px;
+        }
+
+        /* ===== 滚动淡入动画 ===== */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== 关键词高亮 ===== */
+        .highlight {
+            color: #64b5f6;
+            /* accent-blue */
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* ===== 时间线样式 ===== */
+        .timeline-line {
+            position: absolute;
+            left: 11px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom,
+                    rgba(100, 181, 246, 0.6),
+                    rgba(100, 181, 246, 0.1));
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 4px;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #64b5f6;
+            box-shadow: 0 0 12px rgba(100, 181, 246, 0.5);
+            z-index: 2;
+        }
+
+        /* ===== 项目卡片 Hover 上浮 ===== */
+        .project-card {
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(100, 181, 246, 0.12),
+                0 0 0 1px rgba(100, 181, 246, 0.15);
+        }
+
+        /* ===== 按钮动效 ===== */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 9999px;
+            /* 全圆角 */
+            background: linear-gradient(135deg, rgba(100, 181, 246, 0.2), rgba(38, 198, 218, 0.15));
+            border: 1px solid rgba(100, 181, 246, 0.35);
+            color: #e0e0e0;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, rgba(100, 181, 246, 0.35), rgba(38, 198, 218, 0.25));
+            border-color: rgba(100, 181, 246, 0.6);
+            box-shadow: 0 8px 30px rgba(100, 181, 246, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            border-radius: 9999px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #c0c0c0;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* ===== 技术标签颜色分类 ===== */
+        .tag-python {
+            background: rgba(168, 216, 112, 0.15);
+            color: #a8d870;
+            border: 1px solid rgba(168, 216, 112, 0.3);
+        }
+
+        .tag-frontend {
+            background: rgba(77, 201, 246, 0.15);
+            color: #4dc9f6;
+            border: 1px solid rgba(77, 201, 246, 0.3);
+        }
+
+        .tag-ai {
+            background: rgba(179, 157, 219, 0.15);
+            color: #b39ddb;
+            border: 1px solid rgba(179, 157, 219, 0.3);
+        }
+
+        .tag-db {
+            background: rgba(255, 171, 64, 0.15);
+            color: #ffab40;
+            border: 1px solid rgba(255, 171, 64, 0.3);
+        }
+
+        .tag-infra {
+            background: rgba(156, 163, 175, 0.15);
+            color: #9ca3af;
+            border: 1px solid rgba(156, 163, 175, 0.3);
+        }
+
+        .tag-lang {
+            background: rgba(100, 181, 246, 0.15);
+            color: #64b5f6;
+            border: 1px solid rgba(100, 181, 246, 0.3);
+        }
+
+        /* ===== 通用标签基础样式 ===== */
+        .tech-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .tech-tag:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.2);
+        }
+
+        /* ===== 滚动条美化 ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* ===== section 标题下划线装饰 ===== */
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #64b5f6, #26c6da);
+            border-radius: 2px;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 粒子背景容器 ==================== -->
+    <!-- z-index:-1 置于最底层，position:fixed 覆盖全屏 -->
+    <div id="particles-js"></div>
+
+    <!-- ==================== 页面主体内容 ==================== -->
+    <main class="relative z-10">
+        <!--
+        所有内容板块包裹在磨砂玻璃卡片中，
+        保证文字清晰可读，不直接压在粒子上
+        -->
+
+        <!-- ==================== 1. Hero 首屏全屏板块 ==================== -->
+        <section id="hero" class="min-h-screen flex items-center justify-center px-6 py-20">
+            <div class="glass-card-light max-w-2xl w-full p-10 md:p-14 animate-on-scroll" data-animate>
+                <!-- 证件照 + 姓名标题 横向排列 -->
+                <div class="flex items-start gap-8 mb-8">
+                    <!-- 证件照 -->
+                    <img src="照片/新建项目.jpg" class="w-[140px] h-[180px] rounded-xl object-cover flex-shrink-0" alt="谭高胜证件照">
+
+                    <!-- 姓名 + 标签 -->
+                    <div class="pt-2">
+                        <h1 class="text-5xl font-bold tracking-wide text-white mb-3">
+                            谭高胜
+                        </h1>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag tag-lang text-sm px-4 py-1">2026 应届</span>
+                            <span class="tech-tag tag-python text-sm px-4 py-1">Python 开发</span>
+                            <span class="tech-tag tag-ai text-sm px-4 py-1">Vibe-Coding AI 辅助开发</span>
+                        </div>
+                        <!-- 求职意向信息行 -->
+                        <div class="text-gray-400 text-sm space-y-1 mt-4">
+                            <p>
+                                <span class="text-accent-cyan font-medium">求职意向：</span>互联网
+                                <span class="mx-3 text-white/15">|</span>
+                                <span class="text-accent-cyan font-medium">期望薪资：</span>4-5K
+                            </p>
+                            <p>
+                                <span class="text-accent-cyan font-medium">期望城市：</span>杭州
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 两个按钮 -->
+                <div class="flex gap-4">
+                    <button class="btn-primary" onclick="scrollToSection('projects')">
+                        <!-- 项目图标 SVG -->
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                        查看项目
+                    </button>
+                    <button class="btn-outline" onclick="scrollToSection('contact')">
+                        <!-- 邮件图标 SVG -->
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        联系我
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. 个人优势板块 ==================== -->
+        <section id="strengths" class="py-24 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="glass-card p-10 md:p-12 animate-on-scroll" data-animate>
+                    <h2 class="text-3xl font-bold text-white section-title mb-8">个人优势</h2>
+
+                    <!--
+                    个人优势文本 —— 关键词已用 <span class="highlight"> 包裹高亮
+                    替换时直接修改文字内容，保持 highlight span 结构即可
+                    -->
+                    <div class="space-y-5 text-gray-300 leading-relaxed text-[15px]">
+                        <p>
+                            熟练掌握 <span class="highlight">Python</span>、<span class="highlight">Java</span>、<span class="highlight">C 语言</span> 等编程语言，具备扎实的编程基础、AI 编程能力与问题解决能力。熟练使用 <span class="highlight">Cursor</span>、<span class="highlight">Codex</span> 等 AI 编程工具辅助代码编写、调试优化与项目开发，可将技术思维与智能编程能力应用于班级数据整理、活动统筹等工作中，提升事务处理效率。
+                        </p>
+                        <p>
+                            具备快速学习能力，能高效掌握新知识与技能，面对陌生领域可迅速拆解问题、整合资源，快速上手实践。拥有强烈的团队协作意识，擅长倾听与沟通，能积极配合团队目标推进工作，主动分享经验、协助同伴解决问题，在协作中实现共同成长。
+                        </p>
+                        <p>
+                            具备独立使用 <span class="highlight">AI 辅助编程</span> 完成 <span class="highlight">全栈项目</span> 的能力，曾独立完成 <span class="highlight">RAG 知识库系统</span> 与 <span class="highlight">跨平台桌面应用</span>。采用 <span class="highlight">Vibe Coding</span> 模式，基于 <span class="highlight">Claude</span> 等大模型工具高效完成架构设计、前后端开发与快速迭代交付。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. 实习经历板块（时间线布局） ==================== -->
+        <section id="experience" class="py-24 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="glass-card p-10 md:p-12 animate-on-scroll" data-animate>
+                    <h2 class="text-3xl font-bold text-white section-title mb-10">实习经历</h2>
+
+                    <!-- 时间线条目 -->
+                    <div class="relative pl-10">
+                        <!-- 时间线竖线 -->
+                        <div class="timeline-line"></div>
+                        <!-- 时间线圆点 -->
+                        <div class="timeline-dot"></div>
+
+                        <!-- 实习内容 -->
+                        <!-- 替换：修改公司名、岗位、时间、工作内容文字即可 -->
+                        <div class="mb-2">
+                            <div class="flex items-center gap-4 flex-wrap mb-3">
+                                <h3 class="text-xl font-bold text-white">重庆思双科技有限公司</h3>
+                                <span class="tech-tag tag-frontend text-xs">数据分析师</span>
+                                <span class="text-sm text-accent-cyan font-mono">2025.11 – 2026.05</span>
+                            </div>
+                            <p class="text-gray-400 text-sm mb-4">
+                                负责哈弗品牌汽车相关业务数据整理与统计工作。
+                            </p>
+                            <ul class="space-y-2.5 text-gray-300 text-[15px] leading-relaxed">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-accent-blue mt-1.5 flex-shrink-0">•</span>
+                                    <span>运用 <span class="highlight">Excel</span> 完成多维度原始数据录入、清洗、分类归档，规范统一表格数据格式，保障数据完整准确</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-accent-blue mt-1.5 flex-shrink-0">•</span>
+                                    <span>围绕车型销量、用户舆情等维度开展表格化数据分析，输出标准化数据报表</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-accent-blue mt-1.5 flex-shrink-0">•</span>
+                                    <span>提炼有效数据结论支撑团队业务复盘，协助完成数据驱动的决策建议</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. 项目经历板块（双卡片布局） ==================== -->
+        <section id="projects" class="py-24 px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-white section-title mb-12 text-center md:text-left animate-on-scroll" data-animate>项目经历</h2>
+
+                <!-- 两张项目卡片并排 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                    <!-- ===== 项目卡片 1：RAG 智能问答系统 ===== -->
+                    <div class="glass-card p-8 project-card animate-on-scroll cursor-default" data-animate>
+                        <!-- 项目名称 + 时间 -->
+                        <div class="mb-4">
+                            <h3 class="text-xl font-bold text-white mb-2">
+                                RAG 智能问答系统
+                            </h3>
+                            <p class="text-sm text-gray-500">全栈 Web 应用 · 全栈独立开发</p>
+                            <p class="text-sm text-accent-cyan font-mono mt-1">2026.01 – 2026.04</p>
+                        </div>
+
+                        <!-- 技术栈彩色标签 -->
+                        <!-- 替换：修改或增删标签文字，标签样式类名参考下方 -->
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="tech-tag tag-python">Python</span>
+                            <span class="tech-tag tag-python">FastAPI</span>
+                            <span class="tech-tag tag-frontend">Vue 3</span>
+                            <span class="tech-tag tag-frontend">Element Plus</span>
+                            <span class="tech-tag tag-ai">LangChain</span>
+                            <span class="tech-tag tag-ai">LangGraph</span>
+                            <span class="tech-tag tag-ai">通义千问</span>
+                            <span class="tech-tag tag-db">ChromaDB</span>
+                            <span class="tech-tag tag-db">PostgreSQL</span>
+                            <span class="tech-tag tag-db">Redis</span>
+                            <span class="tech-tag tag-infra">Docker Compose</span>
+                        </div>
+
+                        <!-- 项目要点 -->
+                        <ul class="space-y-2.5 text-gray-300 text-[14px] leading-relaxed mb-6">
+                            <li class="flex items-start gap-2">
+                                <span class="text-accent-blue mt-1 flex-shrink-0">▸</span>
+                                <span>基于 <span class="highlight">RAG 架构</span> 的智能问答系统，后端 <span class="highlight">Python FastAPI</span>，前端 <span class="highlight">Vue 3 + Element Plus</span>，实现知识库文档上传、向量化存储、语义检索问答全流程</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-accent-blue mt-1 flex-shrink-0">▸</span>
+                                <span>整合 <span class="highlight">LangChain / LangGraph</span> 构建 AI 工作流，调用 <span class="highlight">通义千问</span> 大模型 API 实现带引用来源的流式问答</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-accent-blue mt-1 flex-shrink-0">▸</span>
+                                <span>完整用户体系：注册登录、密码修改、管理员权限控制、多会话历史记录；支持 PDF/Word/TXT/CSV/Markdown 等 <span class="highlight">5 种格式</span> 文档解析入库</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-accent-blue mt-1 flex-shrink-0">▸</span>
+                                <span><span class="highlight">Docker Compose</span> 容器化部署，使用 <span class="highlight">Vibe Coding</span>（AI 辅助编程）方式基于 Cursor 独立完成架构设计与前后端开发</span>
+                            </li>
+                        </ul>
+
+                        <!-- Gitee 跳转按钮 -->
+                        <!-- 替换：将 href 改为你的 Gitee 仓库地址 -->
+                        <a href="https://gitee.com/tan-gaosheng/projects" target="_blank" rel="noopener noreferrer" class="btn-outline text-sm py-2 px-5">
+                            <!-- Git 图标 -->
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.73.083-.73 1.205.085 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.604-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.605-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12 24 5.37 18.63 0 12 0z"/>
+                            </svg>
+                            查看 Gitee 仓库
+                        </a>
+                    </div>
+
+                    <!-- ===== 项目卡片 2：珊珊记账 ===== -->
+                    <div class="glass-card p-8 project-card animate-on-scroll cursor-default" data-animate>
+                        <!-- 项目名称 + 时间 -->
+                        <div class="mb-4">
+                            <h3 class="text-xl font-bold text-white mb-2">
+                                珊珊记账
+                            </h3>
+                            <p class="text-sm text-gray-500">跨平台桌面记账应用 · 独立开发</p>
+                            <p class="text-sm text-accent-cyan font-mono mt-1">2025.09 – 2025.12</p>
+                        </div>
+
+                        <!-- 技术栈彩色标签 -->
+                        <!-- 替换：修改或增删标签文字 -->
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="tech-tag tag-frontend">Electron</span>
+                            <span class="tech-tag tag-frontend">React 18</span>
+                            <span class="tech-tag tag-frontend">TypeScript</span>
+                            <span class="tech-tag tag-frontend">Vite</span>
+                            <span class="tech-tag tag-frontend">Tailwind CSS</span>
+                            <span class="tech-tag tag-frontend">ECharts</span>
+                            <span class="tech-tag tag-python">Zustand</span>
+                            <span class="tech-tag tag-infra">dayjs</span>
+                        </div>
+
+                        <!-- 项目要点 -->
+                        <ul class="space-y-2.5 text-gray-300 text-[14px] leading-relaxed mb-6">
+                            <li class="flex items-start gap-2">
+                                <span class="text-accent-blue mt-1 flex-shrink-0">▸</span>
+                                <span>使用 <span class="highlight">Electron + React 18 + TypeScript + Vite</span> 技术栈独立开发，支持 <span class="highlight">Windows / Mac / Linux</span> 三平台打包发布</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-accent-blue mt-1 flex-shrink-0">▸</span>
+                                <span>核心功能：概览数据看板（今日/本月汇总）、快速记账、账单列表（月份/分类筛选）、统计图表（<span class="highlight">ECharts</span> 饼图+折线图）、用户自定义收支分类管理</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-accent-blue mt-1 flex-shrink-0">▸</span>
+                                <span>数据层采用本地 <span class="highlight">JSON 存储</span>（Electron userData 目录），金额以分为单位整数存储避免浮点误差；<span class="highlight">Zustand</span> 管理全局状态，<span class="highlight">dayjs</span> 处理日期逻辑</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-accent-blue mt-1 flex-shrink-0">▸</span>
+                                <span>全程采用 <span class="highlight">Vibe Coding</span> 模式开发，利用 AI 编程工具完成代码生成、调试优化与界面设计，独立攻克 Electron 主/渲染进程通信、本地文件读写、跨平台打包等技术难点</span>
+                            </li>
+                        </ul>
+
+                        <!-- Gitee 跳转按钮 -->
+                        <!-- 替换：将 href 改为你的 Gitee 仓库地址 -->
+                        <a href="https://gitee.com/tan-gaosheng/projects" target="_blank" rel="noopener noreferrer" class="btn-outline text-sm py-2 px-5">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.73.083-.73 1.205.085 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.604-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.605-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12 24 5.37 18.63 0 12 0z"/>
+                            </svg>
+                            查看 Gitee 仓库
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. 教育经历板块 ==================== -->
+        <section id="education" class="py-24 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="glass-card p-10 md:p-12 animate-on-scroll" data-animate>
+                    <h2 class="text-3xl font-bold text-white section-title mb-8">教育经历</h2>
+
+                    <!-- 替换：修改学校名、专业、时间、课程等 -->
+                    <div class="flex items-start justify-between flex-wrap gap-6 mb-6">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-2">重庆工贸职业技术学院</h3>
+                            <p class="text-gray-400">
+                                <span class="text-accent-cyan font-medium">大专</span>
+                                <span class="mx-2 text-white/10">|</span>
+                                大数据技术与应用
+                                <span class="mx-2 text-white/10">|</span>
+                                <span class="font-mono text-sm">2023 – 2026</span>
+                            </p>
+                        </div>
+
+                        <!-- 荣誉徽章 -->
+                        <div class="flex flex-wrap gap-3 items-center">
+                            <span class="tech-tag tag-python text-sm px-4 py-1.5">
+                                🏆 专业排名前 10%
+                            </span>
+                            <span class="tech-tag tag-ai text-sm px-4 py-1.5">
+                                ⭐ 优秀毕业生
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- 主修课程 -->
+                    <div>
+                        <p class="text-sm text-gray-500 mb-3">主修课程</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tech-tag tag-lang">Python 编程</span>
+                            <span class="tech-tag tag-db">数据库技术</span>
+                            <span class="tech-tag tag-frontend">Web 开发</span>
+                        </div>
+                    </div>
+
+                    <!-- 在校经历简述（占位，可替换为真实经历） -->
+                    <!-- 替换：在此处填写真实在校经历，或删除此段 -->
+                    <div class="mt-6 pt-6 border-t border-white/5">
+                        <p class="text-sm text-gray-500 mb-3">在校经历</p>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            在校期间系统学习 <span class="highlight">Python 编程</span>、数据库技术、Web 开发等核心课程，成绩优异，专业排名前 10%。
+                            积极参与项目实践，具备独立完成全栈项目的能力。获评优秀毕业生荣誉。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. 页脚联系区域 ==================== -->
+        <footer id="contact" class="py-20 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="glass-card p-10 md:p-12 text-center animate-on-scroll" data-animate>
+                    <h2 class="text-3xl font-bold text-white section-title mb-10" style="display: inline-block; text-align: center;">
+                        联系我
+                    </h2>
+
+                    <!-- 联系方式三列 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+                        <!-- 手机号 -->
+                        <!-- 替换：修改电话号码 -->
+                        <div class="flex flex-col items-center gap-3 p-4 rounded-xl hover:bg-white/3 transition-colors duration-300">
+                            <div class="w-12 h-12 rounded-full bg-accent-blue/10 flex items-center justify-center">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#64b5f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-sm text-gray-500">手机</span>
+                            <a href="tel:17830307308" class="text-white font-mono hover:text-accent-blue transition-colors duration-300">
+                                17830307308
+                            </a>
+                        </div>
+
+                        <!-- 邮箱 -->
+                        <!-- 替换：修改邮箱地址 -->
+                        <div class="flex flex-col items-center gap-3 p-4 rounded-xl hover:bg-white/3 transition-colors duration-300">
+                            <div class="w-12 h-12 rounded-full bg-accent-cyan/10 flex items-center justify-center">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#26c6da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <span class="text-sm text-gray-500">邮箱</span>
+                            <a href="mailto:tangaosheng@example.com" class="text-white font-mono hover:text-accent-cyan transition-colors duration-300">
+                                tangaosheng@example.com
+                            </a>
+                        </div>
+
+                        <!-- Gitee -->
+                        <!-- 替换：修改 Gitee 个人主页地址 -->
+                        <div class="flex flex-col items-center gap-3 p-4 rounded-xl hover:bg-white/3 transition-colors duration-300">
+                            <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="#e0e0e0">
+                                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.73.083-.73 1.205.085 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.604-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.605-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12 24 5.37 18.63 0 12 0z"/>
+                                </svg>
+                            </div>
+                            <span class="text-sm text-gray-500">Gitee</span>
+                            <a href="https://gitee.com/tan-gaosheng/projects" target="_blank" rel="noopener noreferrer" class="text-white font-mono hover:text-accent-blue transition-colors duration-300">
+                                gitee.com/tan-gaosheng
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 底部分隔线 + 版权 -->
+                    <div class="mt-12 pt-8 border-t border-white/5">
+                        <p class="text-gray-600 text-xs">
+                            © 2026 谭高胜 · 个人简历作品集
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- ==================== Particles.js CDN ==================== -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js">
+    </script>
+
+    <!-- ==================== 脚本：粒子初始化 + 滚动动画 + 按钮跳转 ==================== -->
+    <script>
+        /**
+         * ========================================
+         *  1. particles.js 粒子背景初始化
+         *     风格：稀疏、缓慢、柔和漂浮
+         *     鼠标交互：推开粒子（repulse 模式）
+         *     z-index: -1（CSS 已设置）
+         * ========================================
+         */
+        particlesJS("particles-js", {
+            "particles": {
+                // ----- 粒子数量（稀疏） -----
+                "number": {
+                    "value": 70,
+                    "density": {
+                        "enable": true,
+                        "value_area": 1000 // 分布区域越大越稀疏
+                    }
+                },
+                // ----- 粒子颜色（柔和蓝白系） -----
+                "color": {
+                    "value": ["#4a6fa5", "#5b8fcf", "#6a9fd8", "#3d5a80", "#8ab4e0"]
+                },
+                // ----- 形状：圆形 -----
+                "shape": {
+                    "type": "circle",
+                    "stroke": {
+                        "width": 0,
+                        "color": "#000000"
+                    }
+                },
+                // ----- 不透明度（随机，柔和） -----
+                "opacity": {
+                    "value": 0.4,
+                    "random": true,
+                    "anim": {
+                        "enable": false // 不闪烁
+                    }
+                },
+                // ----- 大小（2-4px，随机微调） -----
+                "size": {
+                    "value": 3,
+                    "random": true,
+                    "anim": {
+                        "enable": false // 不缩放
+                    }
+                },
+                // ----- 连线：关闭（只保留独立漂浮圆点） -----
+                "line_linked": {
+                    "enable": false
+                },
+                // ----- 运动：缓慢、随机方向 -----
+                "move": {
+                    "enable": true,
+                    "speed": 0.8, // 缓慢移动
+                    "direction": "none", // 随机方向
+                    "random": true, // 随机运动轨迹
+                    "straight": false, // 非直线
+                    "out_mode": "out", // 移出画布后从对侧重新进入
+                    "bounce": false, // 不弹跳
+                    "attract": {
+                        "enable": false // 不互相吸引
+                    }
+                }
+            },
+            // ----- 交互：鼠标推开粒子 -----
+            "interactivity": {
+                "detect_on": "window", // 在整个窗口检测鼠标
+                "events": {
+                    "onhover": {
+                        "enable": true,
+                        "mode": "repulse" // 推开模式
+                    },
+                    "onclick": {
+                        "enable": false // 点击无特效
+                    },
+                    "resize": true
+                },
+                "modes": {
+                    "repulse": {
+                        "distance": 120, // 推开距离（适中）
+                        "duration": 0.4 // 推开动画持续时间
+                    }
+                }
+            },
+            // ----- 视网膜屏适配 -----
+            "retina_detect": true
+        });
+
+        /**
+         * ========================================
+         *  2. IntersectionObserver 滚动淡入动画
+         *     监听所有带 data-animate 属性的元素
+         *     进入视口时添加 .visible 类触发过渡
+         * ========================================
+         */
+        const observerOptions = {
+            root: null, // 相对于视口
+            rootMargin: '0px 0px -60px 0px', // 元素进入视口 60px 后触发（稍早触发）
+            threshold: 0.15 // 15% 可见时触发
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // 元素已显示后取消观察，避免重复触发
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // 页面加载完成后，观察所有动画元素
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('[data-animate]');
+            animatedElements.forEach(el => observer.observe(el));
+        });
+
+        /**
+         * ========================================
+         *  3. 平滑滚动跳转工具函数
+         *     按钮点击时调用，滚动到目标板块
+         * ========================================
+         */
+        function scrollToSection(sectionId) {
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        // 页面加载完成后打印初始化信息
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('%c🚀 谭高胜 · 个人简历作品集 %c已就绪',
+                'color: #64b5f6; font-size: 16px; font-weight: bold;',
+                'color: #9ca3af;');
+            console.log('%c💡 提示：替换占位内容请搜索代码中的"替换"关键词',
+                'color: #ffab40; font-size: 12px;');
+        });
+    </script>
+
+</body>
+</html>
