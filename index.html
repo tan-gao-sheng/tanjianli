@@ -273,6 +273,41 @@
             border-radius: 2px;
             margin-top: 12px;
         }
+
+        /* ===== 移动端适配 ===== */
+        @media (max-width: 767px) {
+            /* 移动端标题下划线缩小 */
+            .section-title::after {
+                width: 40px;
+                height: 2px;
+                margin-top: 8px;
+            }
+
+            /* 移动端取消关键词强制不换行 */
+            .highlight {
+                white-space: normal;
+            }
+
+            /* 移动端按钮稍小 */
+            .btn-primary {
+                padding: 10px 20px;
+                font-size: 0.875rem;
+            }
+
+            .btn-outline {
+                padding: 8px 18px;
+                font-size: 0.875rem;
+            }
+
+            /* 移动端卡片圆角略小 */
+            .glass-card {
+                border-radius: 12px;
+            }
+
+            .glass-card-light {
+                border-radius: 14px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -289,16 +324,16 @@
         -->
 
         <!-- ==================== 1. Hero 首屏全屏板块 ==================== -->
-        <section id="hero" class="min-h-screen flex items-center justify-center px-6 py-20">
-            <div class="glass-card-light max-w-2xl w-full p-10 md:p-14 animate-on-scroll" data-animate>
-                <!-- 证件照 + 姓名标题 横向排列 -->
-                <div class="flex items-start gap-8 mb-8">
+        <section id="hero" class="min-h-screen flex items-center justify-center px-4 md:px-6 py-16 md:py-20">
+            <div class="glass-card-light max-w-2xl w-full p-6 md:p-14 animate-on-scroll" data-animate>
+                <!-- 证件照 + 姓名标题：手机竖排居中，桌面横排 -->
+                <div class="flex flex-col items-center md:flex-row md:items-start gap-6 md:gap-8 mb-6 md:mb-8">
                     <!-- 证件照 -->
-                    <img src="照片/新建项目.jpg" class="w-[140px] h-[180px] rounded-xl object-cover flex-shrink-0" alt="谭高胜证件照">
+                    <img src="照片/新建项目.jpg" class="w-[100px] h-[130px] md:w-[140px] md:h-[180px] rounded-xl object-cover flex-shrink-0" alt="谭高胜证件照">
 
                     <!-- 姓名 + 标签 -->
-                    <div class="pt-2">
-                        <h1 class="text-5xl font-bold tracking-wide text-white mb-3">
+                    <div class="pt-2 text-center md:text-left">
+                        <h1 class="text-3xl md:text-5xl font-bold tracking-wide text-white mb-3">
                             谭高胜
                         </h1>
                         <div class="flex flex-wrap gap-2 mb-4">
@@ -320,8 +355,8 @@
                     </div>
                 </div>
 
-                <!-- 两个按钮 -->
-                <div class="flex gap-4">
+                <!-- 两个按钮：手机居中，桌面左对齐 -->
+                <div class="flex justify-center md:justify-start gap-3 md:gap-4">
                     <button class="btn-primary" onclick="scrollToSection('projects')">
                         <!-- 项目图标 SVG -->
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -344,10 +379,10 @@
         </section>
 
         <!-- ==================== 2. 个人优势板块 ==================== -->
-        <section id="strengths" class="py-24 px-6">
+        <section id="strengths" class="py-16 md:py-24 px-4 md:px-6">
             <div class="max-w-4xl mx-auto">
-                <div class="glass-card p-10 md:p-12 animate-on-scroll" data-animate>
-                    <h2 class="text-3xl font-bold text-white section-title mb-8">个人优势</h2>
+                <div class="glass-card p-6 md:p-12 animate-on-scroll" data-animate>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white section-title mb-6 md:mb-8">个人优势</h2>
 
                     <!--
                     个人优势文本 —— 关键词已用 <span class="highlight"> 包裹高亮
@@ -369,10 +404,10 @@
         </section>
 
         <!-- ==================== 3. 实习经历板块（时间线布局） ==================== -->
-        <section id="experience" class="py-24 px-6">
+        <section id="experience" class="py-16 md:py-24 px-4 md:px-6">
             <div class="max-w-4xl mx-auto">
-                <div class="glass-card p-10 md:p-12 animate-on-scroll" data-animate>
-                    <h2 class="text-3xl font-bold text-white section-title mb-10">实习经历</h2>
+                <div class="glass-card p-6 md:p-12 animate-on-scroll" data-animate>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white section-title mb-6 md:mb-10">实习经历</h2>
 
                     <!-- 时间线条目 -->
                     <div class="relative pl-10">
@@ -385,7 +420,7 @@
                         <!-- 替换：修改公司名、岗位、时间、工作内容文字即可 -->
                         <div class="mb-2">
                             <div class="flex items-center gap-4 flex-wrap mb-3">
-                                <h3 class="text-xl font-bold text-white">重庆思双科技有限公司</h3>
+                                <h3 class="text-lg md:text-xl font-bold text-white">重庆思双科技有限公司</h3>
                                 <span class="tech-tag tag-frontend text-xs">数据分析师</span>
                                 <span class="text-sm text-accent-cyan font-mono">2025.11 – 2026.05</span>
                             </div>
@@ -413,18 +448,18 @@
         </section>
 
         <!-- ==================== 4. 项目经历板块（双卡片布局） ==================== -->
-        <section id="projects" class="py-24 px-6">
+        <section id="projects" class="py-16 md:py-24 px-4 md:px-6">
             <div class="max-w-6xl mx-auto">
-                <h2 class="text-3xl font-bold text-white section-title mb-12 text-center md:text-left animate-on-scroll" data-animate>项目经历</h2>
+                <h2 class="text-2xl md:text-3xl font-bold text-white section-title mb-8 md:mb-12 text-center md:text-left animate-on-scroll" data-animate>项目经历</h2>
 
                 <!-- 两张项目卡片并排 -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
                     <!-- ===== 项目卡片 1：RAG 智能问答系统 ===== -->
-                    <div class="glass-card p-8 project-card animate-on-scroll cursor-default" data-animate>
+                    <div class="glass-card p-6 md:p-8 project-card animate-on-scroll cursor-default" data-animate>
                         <!-- 项目名称 + 时间 -->
                         <div class="mb-4">
-                            <h3 class="text-xl font-bold text-white mb-2">
+                            <h3 class="text-lg md:text-xl font-bold text-white mb-2">
                                 RAG 智能问答系统
                             </h3>
                             <p class="text-sm text-gray-500">全栈 Web 应用 · 全栈独立开发</p>
@@ -479,10 +514,10 @@
                     </div>
 
                     <!-- ===== 项目卡片 2：珊珊记账 ===== -->
-                    <div class="glass-card p-8 project-card animate-on-scroll cursor-default" data-animate>
+                    <div class="glass-card p-6 md:p-8 project-card animate-on-scroll cursor-default" data-animate>
                         <!-- 项目名称 + 时间 -->
                         <div class="mb-4">
-                            <h3 class="text-xl font-bold text-white mb-2">
+                            <h3 class="text-lg md:text-xl font-bold text-white mb-2">
                                 珊珊记账
                             </h3>
                             <p class="text-sm text-gray-500">跨平台桌面记账应用 · 独立开发</p>
@@ -537,15 +572,15 @@
         </section>
 
         <!-- ==================== 5. 教育经历板块 ==================== -->
-        <section id="education" class="py-24 px-6">
+        <section id="education" class="py-16 md:py-24 px-4 md:px-6">
             <div class="max-w-4xl mx-auto">
-                <div class="glass-card p-10 md:p-12 animate-on-scroll" data-animate>
-                    <h2 class="text-3xl font-bold text-white section-title mb-8">教育经历</h2>
+                <div class="glass-card p-6 md:p-12 animate-on-scroll" data-animate>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white section-title mb-6 md:mb-8">教育经历</h2>
 
                     <!-- 替换：修改学校名、专业、时间、课程等 -->
                     <div class="flex items-start justify-between flex-wrap gap-6 mb-6">
                         <div>
-                            <h3 class="text-xl font-bold text-white mb-2">重庆工贸职业技术学院</h3>
+                            <h3 class="text-lg md:text-xl font-bold text-white mb-2">重庆工贸职业技术学院</h3>
                             <p class="text-gray-400">
                                 <span class="text-accent-cyan font-medium">大专</span>
                                 <span class="mx-2 text-white/10">|</span>
@@ -590,10 +625,10 @@
         </section>
 
         <!-- ==================== 6. 页脚联系区域 ==================== -->
-        <footer id="contact" class="py-20 px-6">
+        <footer id="contact" class="py-16 md:py-20 px-4 md:px-6">
             <div class="max-w-4xl mx-auto">
-                <div class="glass-card p-10 md:p-12 text-center animate-on-scroll" data-animate>
-                    <h2 class="text-3xl font-bold text-white section-title mb-10" style="display: inline-block; text-align: center;">
+                <div class="glass-card p-6 md:p-12 text-center animate-on-scroll" data-animate>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white section-title mb-6 md:mb-10" style="display: inline-block; text-align: center;">
                         联系我
                     </h2>
 
@@ -623,8 +658,8 @@
                                 </svg>
                             </div>
                             <span class="text-sm text-gray-500">邮箱</span>
-                            <a href="mailto:tangaosheng@example.com" class="text-white font-mono hover:text-accent-cyan transition-colors duration-300">
-                                tangaosheng@example.com
+                            <a href="mailto:1851816039@qq.com" class="text-white font-mono hover:text-accent-cyan transition-colors duration-300">
+                                1851816039@qq.com
                             </a>
                         </div>
 
@@ -669,11 +704,13 @@
          *     z-index: -1（CSS 已设置）
          * ========================================
          */
+        // 移动端减少粒子数量，提升性能
+        const isMobile = window.innerWidth < 768;
         particlesJS("particles-js", {
             "particles": {
-                // ----- 粒子数量（稀疏） -----
+                // ----- 粒子数量：桌面70个，手机35个 -----
                 "number": {
-                    "value": 70,
+                    "value": isMobile ? 35 : 70,
                     "density": {
                         "enable": true,
                         "value_area": 1000 // 分布区域越大越稀疏
